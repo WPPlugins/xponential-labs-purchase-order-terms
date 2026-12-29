@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Xponential Labs Purchase Order Terms
  * Description:       Let approved WooCommerce customers check out on purchase order terms, with customer credit limits, private PO files and due dates.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'XPL_PO_VERSION', '1.0.1' );
+define( 'XPL_PO_VERSION', '1.0.2' );
 define( 'XPL_PO_FILE', __FILE__ );
 
 add_action(
@@ -88,4 +88,15 @@ add_filter(
 	},
 	10,
 	2
+);
+
+// Show an optional upgrade link only on this plugin's row in the Plugins screen.
+add_filter(
+	'plugin_action_links_' . plugin_basename( __FILE__ ),
+	static function ( $links ) {
+		if ( ! defined( 'XPL\\PurchaseOrdersPro\\VERSION' ) ) {
+			$links['xpl_po_upgrade'] = '<a href="https://purchaseorders-license-server-production.up.railway.app/billing" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Upgrade to Pro', 'xponential-labs-purchase-order-terms' ) . '</a>';
+		}
+		return $links;
+	}
 );
